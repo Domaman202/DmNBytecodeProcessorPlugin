@@ -64,17 +64,10 @@ bytecodeProcessor {
 
 См. `test-project/` — там пример с `@BytecodeProcessor` и `BytecodeUtils.spec$opcode(177)`.
 
-## Публикация в Maven Central
-
-```bash
-export MAVEN_USERNAME=...
-export MAVEN_PASSWORD=...
-export GPG_PASSPHRASE=...
-./gradlew publishToMavenCentral
-```
-
-Затем на [https://central.sonatype.org/publishing](https://central.sonatype.org/publishing) нажмите **"Release"**.
-
 ## Зависимости
 
 Плагин требует библиотеку `io.github.domaman202:DmNBytecodeUtils:13.0` (уже в Maven Central) и JVM 16+.
+
+## Лицензия
+
+Распространяется под лицензией [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt).

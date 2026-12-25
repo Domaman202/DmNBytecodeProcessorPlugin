@@ -50,3 +50,7 @@ plugins {
 ```
 
 Пакет плагина: `ru.DmN.bpl.gradle`
+
+## Лицензия
+
+Распространяется под лицензией [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt).
