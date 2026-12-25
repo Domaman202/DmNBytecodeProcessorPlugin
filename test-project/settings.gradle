@@ -1,0 +1,14 @@
+pluginManagement {
+    plugins {
+        id 'io.github.domaman202.bytecode-processor' version '1.0.0'
+    }
+    repositories {
+        mavenLocal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'bytecode-processor-test'
+
+includeBuild('../')
+includeBuild('../../DmNBytecodeProcessorLibrary')

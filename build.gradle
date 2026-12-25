@@ -1,0 +1,113 @@
+plugins {
+    id 'java-gradle-plugin'
+    id 'maven-publish'
+    id 'signing'
+}
+
+group = 'io.github.domaman202'
+version = '1.0.0'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    implementation gradleApi()
+    implementation localGroovy()
+    implementation 'io.github.domaman202:DmNBytecodeUtils:13.0'
+    implementation 'org.ow2.asm:asm:9.11.1'
+    implementation 'org.ow2.asm:asm-tree:9.11.1'
+}
+
+gradlePlugin {
+    plugins {
+        bytecodeProcessor {
+            id = 'io.github.domaman202.bytecode-processor'
+            implementationClass = 'ru.DmN.bpl.gradle.DmNBytecodeProcessorPlugin'
+        }
+    }
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+tasks.named('processResources', Copy) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+sourceCompatibility = JavaVersion.VERSION_16
+targetCompatibility = JavaVersion.VERSION_16
+
+tasks.named('javadoc') {
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            groupId = project.group
+            artifactId = 'DmNBytecodeProcessorPlugin'
+            version = project.version
+            from components.java
+
+            pom {
+                name.set('DmN Bytecode Processor Gradle Plugin')
+                description.set('Gradle плагин для постобработки Java-байткода на основе DmNBytecodeUtils (ObjectWeb ASM).')
+                url.set('https://github.com/Domaman202/DmNBytecodeProcessorLibrary')
+
+                licenses {
+                    license {
+                        name.set('The Apache License, Version 2.0')
+                        url.set('https://www.apache.org/licenses/LICENSE-2.0.txt')
+                    }
+                }
+
+                developers {
+                    developer {
+                        id.set('DomamaN202')
+                        name.set('DomamaN202')
+                        email.set('vip.domaman@mail.ru')
+                    }
+                }
+
+                scm {
+                    connection.set('scm:git:git://github.com/Domaman202/DmNBytecodeProcessorLibrary.git')
+                    developerConnection.set('scm:git:ssh://github.com/Domaman202/DmNBytecodeProcessorLibrary.git')
+                    url.set('https://github.com/Domaman202/DmNBytecodeProcessorLibrary')
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = 'OSSRH'
+            url = uri('https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/')
+            credentials {
+                username = System.getenv('MAVEN_USERNAME') ?: project.findProperty('mavenUsername') ?: ''
+                password = System.getenv('MAVEN_PASSWORD') ?: project.findProperty('mavenPassword') ?: ''
+            }
+        }
+    }
+}
+
+signing {
+    useGpgCmd()
+    sign(publishing.publications.mavenJava)
+}
+
+task publishToMavenCentral {
+    dependsOn 'assemble', 'publishMavenJavaPublicationToOSSRHRepository'
+    doLast {
+        println ''
+        println '======================================================================='
+        println '  АРТЕФАКТЫ ПЛАГИНА ЗАГРУЖЕНЫ В OSSRH STAGING'
+        println '  Далее зайдите на https://central.sonatype.org/ и нажмите "Release"'
+        println '  чтобы плагин попал в Центраьный репозиторий Maven.'
+        println '======================================================================='
+        println ''
+    }
+}
